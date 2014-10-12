@@ -1,5 +1,3 @@
-# Release Notes
-
 ### 0.5.6 (2014-10-11)
 * Updated documentation
 
