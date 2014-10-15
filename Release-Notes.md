@@ -1,5 +1,5 @@
 ### 0.5.7 (2014-10-14)
-* Added support for node-text-node and text-node-text sequences in XMl.
+* Added support for node-text-node and text-node-text sequences in XML.
 
 ### 0.5.6 (2014-10-11)
 * Updated documentation
