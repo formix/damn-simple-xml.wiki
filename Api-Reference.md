@@ -34,7 +34,17 @@ DSX default behavior is to dump every object's fields as XML elements and any fi
 # <a name="serializer"></a> serializer
 
 ## <a name="constructor"></a> constructor(behavior)
-The constructor creates a serializer instance using the optional `behavior` object. The `behavior` supports two fields:
+The constructor creates a serializer instance using the optional `behavior` object. 
+
+* behavior
+  * arrays
+  * attributes
+
+See the [constructor.behavior](#constructor.behavior) section for details.
+
+## <a name="serializer_behavior"></a> serializer.behavior
+
+Tells `serialize` and `deserialize` methods how to behave with certains fields or XML elements.
 
 ### arrays
 The **arrays** field is a map relating a *field path* with its child items. The key must be the complete path to the corresponding field name, including all parents up to the XML root element name separated by dots(.) (that was the *field path* definition). The value part is the name of the array item. 
@@ -76,8 +86,6 @@ var serializer = new Serializer({
 When _deserializing_ and encountering the field `type` inside the `email` field of the `organization` object hierarchy, the attribute `type` will be added to the `email` element with its corresponding value between double quotes(").
 
 See [serializer.serialize(root, callback)](#serializer_serialize) and [serializer.deserialize(xml, callback)](#serializer_deserialize) for specific examples.
-
-## <a name="serializer_behavior"></a> serializer.behavior
 
 ## <a name="serializer_serialize"></a> serializer.serialize()
 
