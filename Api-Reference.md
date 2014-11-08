@@ -12,7 +12,9 @@ Just like in .NET serialization, a DSX serializer is declared for a particular t
 var Serializer = require("damn-simple-xml");
 var serializer = new Serializer(
     arrays: {
-        "organisation.employees": "employee",
+        "organisation.employees": "employee"
+    },
+    attributes: {
         "organisation.employees.employee": ["id", "number"]
     }
 );
