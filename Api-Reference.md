@@ -89,10 +89,9 @@ Generates XML given the root name and data.
 
 ### parameters
 
-* __root__:
+* **root**
   * **name**: The name of the root element where the data object will be serialized.
   * **data**: The object to be serialized.
-
 * **callback**: a function(err, xml) called when the serialization is complete. If an error occurs, the `err` parameter will contain the an Error object detailing the issue. If successful, the err parameter will be null and the serialization result inside the `xml` parameter.
 
 ### behavior
