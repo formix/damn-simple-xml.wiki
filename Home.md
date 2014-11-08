@@ -5,3 +5,4 @@ The DSX project follows [Semantic Versioning 2.0](http://semver.org/) notation. 
 
 [DSX Release Notes](wiki/Release-Notes)
 
+[DSX API Reference](wiki/api-reference)
