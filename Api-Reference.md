@@ -85,7 +85,7 @@ See [serializer.serialize(root, callback)](#serializer_serialize) and [serialize
 
 ## <a name="serializer_serialize"></a> serializer.serialize(root, callback)
 
-Serializes an object given the root informations.
+Generates XML given the root name and data.
 
 ### parameters
 
@@ -131,4 +131,5 @@ will result in (XML data is formatted for the example purpose):
 
 ## <a name="serializer_deserialize"></a> serializer.deserialize(xml, callback)
 
+Creates a JavaScript object based on the xml parameter.
 
