@@ -26,14 +26,14 @@ DSX default behavior is to dump every object's fields as XML elements and any fi
 
 ## Table of content
 * [serializer](#serializer)
-  * [constructor(behavior)](#constructor)
+  * [constructor([behavior])](#constructor)
   * [serializer.behavior](#serializer_behavior)
   * [serializer.serialize(root, callback)](#serializer_serialize)
   * [serializer.deserialize(xml, callback)](#serializer_deserialize)
 
 # <a name="serializer"></a> serializer
 
-## <a name="constructor"></a> constructor(behavior)
+## <a name="constructor"></a> constructor([behavior])
 The constructor creates a serializer instance using the optional `behavior` object. 
 
 * behavior
@@ -87,8 +87,52 @@ When _deserializing_ and encountering the field `type` inside the `email` field 
 
 See [serializer.serialize(root, callback)](#serializer_serialize) and [serializer.deserialize(xml, callback)](#serializer_deserialize) for specific examples.
 
-## <a name="serializer_serialize"></a> serializer.serialize()
+## <a name="serializer_serialize"></a> serializer.serialize(root, callback)
 
-## <a name="serializer_deserialize"></a> serializer.deserialize()
+Serializes an object given the root informations.
+
+### parameters
+
+* **root**:  
+  * **name**: The name of the root element where the data object will be serialized.
+  * **data**: The object to be serialized.
+
+* **callback**: a function(err, xml) called when the serialization is complete. If an error occurs, the `err` parameter will contain the an Error object detailing the issue. If successful, the err parameter will be null and the serialization result inside the `xml` parameter.
+
+### behavior
+
+The serialization dumps every elements one after the other in one long line. This is a design choice. We consider XML content beatification out of scope of the current library. To make the resulting XML human readable (quite easier to debug), just copy-paste the resulting XML data inside [Notepad++](http://notepad-plus-plus.org) and format it using the XML plug-in. If you are working on some other OS than Windows (as I do most of the time) there is a plethora of XML formatter around the Web for your convenience.
+
+By default, if no `behavior` object is specified at construction, the `root.data` object will be serialized in a `root.name` element. After that, each fields of the `root.data` object will be recursively serialized in an element of the same name.
+
+When serializing, if there is no array field definition corresponding to the current array field name in the serializer `behavior` object, array items will be named according to the parent item name concatenated with "Item". For example:
+
+```javascript
+serializer.serialize({
+  name: "employees",
+  data: [
+    {
+      name: "John Doe"
+    },
+    {
+      name: "Jane Doe"
+    }
+  ]
+```
+
+will result in (XML data is formatted for the example purpose):
+
+```xml
+<employees>
+  <employeesItem>
+    <name>John Doe</name>
+  </employeesItem>
+  <employeesItem>
+    <name>Jane Doe</name>
+  </employeesItem>
+</employees>
+```
+
+## <a name="serializer_deserialize"></a> serializer.deserialize(xml, callback)
 
 
