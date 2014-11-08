@@ -4,7 +4,7 @@ Damn Simple XML (DSX) is an XML serialization library meant to ease programmer's
 
 DSX behavior is similar to that of .NET serialization. As of today, we already support a declarative way to specify attribute fields and array items. Moreover, there is currently a way to obtain interleaved text within a set of given node with the `_text` auto property. The next release shall support a fully declarative way to deserialize inline text like the `XmlTextAttribute` class does in .NET.
 
-The version 0.6 includes many breaking changes compared to the version 0.5 of the library. We did that to get back in-line with actual NodeJS existing standards and to ease declaration of field attributes and array items. We are truly sorry for impacts on your project but since this is my first node open source project, I wanted to get inline with most obvious generally accepted standards like (err, callback) asynchronous function calls as soon as possible.
+The version 0.6 includes many breaking changes compared to the version 0.5 of the library. We did that to get back in-line with actual NodeJS existing standards and to ease declaration of field attributes and array items. We are truly sorry for impacts on your project but since this is my first node open source project, I wanted to get inline with most obvious generally accepted standards like (err, callback) asynchronous function calls as soon as possible. Breaking changes are in-line with [Semantic Versioning 2.0](http://semver.org/) specifications for product version 0.x but its always a mess for the good coder who wants to stay on top.
 
 Just like in .NET serialization, a DSX serializer is declared for a particular type of object. Since Javascript is not typed and don't have [attribute](http://stackoverflow.com/questions/20346/net-what-are-attributes) / [annotation](http://docs.oracle.com/javase/1.5.0/docs/guide/language/annotations.html) mechanism, we use the constructor to inform the serializer of what needs to be serialized as attribute and what are the name of arrays and array items. See this example:
 
@@ -12,17 +12,17 @@ Just like in .NET serialization, a DSX serializer is declared for a particular t
 var Serializer = require("damn-simple-xml");
 var serializer = new Serializer(
     arrays: {
-        "organisation.employees": "employee"
+        "organization.employees": "employee"
     },
     attributes: {
-        "organisation.employees.employee": ["id", "number"]
+        "organization.employees.employee": ["id", "number"]
     }
 );
 ```
 
-In the preceding example, the `serializer` constructor makes it tightly binded to the "organisation" structure and will fall back to the default behavior for a "product" object. Note that behavior declaration must be fully qualified, which means that the targeted field have to be named from the XML root stand point up to the field.
+In the preceding example, the `serializer` constructor makes it tightly binded to the "organization" structure and will fall back to the default behavior for a "product" object. Note that behavior declaration must be fully qualified, which means that the targeted field have to be named from the XML root stand point up to the field.
 
-DSX default behavior is to dump every object's fields as XML elements and any field named `_text` as inline text within the current XML element.
+DSX default behavior is to dump every object's fields as XML elements and any field named `_text` as in-line text within the current XML element.
 
 ## Table of content
 * [serializer](#serializer)
@@ -37,7 +37,7 @@ DSX default behavior is to dump every object's fields as XML elements and any fi
 The constructor creates a serializer instance using the optional `behavior` object. The `behavior` supports two fields:
 
 ### arrays
-The **arrays** field is a map relating a *field path* with its child items. The key value must be the complete path to the corresponding field name, including all parents up to the XML root element name separated by dots(.) (that was the *field path* definition). The value part is the name of the array item. 
+The **arrays** field is a map relating a *field path* with its child items. The key must be the complete path to the corresponding field name, including all parents up to the XML root element name separated by dots(.) (that was the *field path* definition). The value part is the name of the array item. 
 
 *A `behavior` object example with two defined array fields:* 
 ```javascript
@@ -61,6 +61,10 @@ The `attributes` field is a map between a *field path* and an array of field nam
 ```javascript
 var Serializer = require("damn-simple-xml");
 var serializer = new Serializer({
+  arrays: {
+    "organization.employees": "employee",
+    "organization.employees.employee.emails": "email"
+  }
   attributes: {
     "organization.employees.employee.emails.email": ["type"]
   }
@@ -69,9 +73,9 @@ var serializer = new Serializer({
 
 **Explanations**
 
-When _deserializing_ and encountering the field `type` inside the `email` field of the `organisation` object hierarchy, the attribute `type`will be added to the `email` element with its corresponding value between double quotes(").
+When _deserializing_ and encountering the field `type` inside the `email` field of the `organization` object hierarchy, the attribute `type` will be added to the `email` element with its corresponding value between double quotes(").
 
-See   [serializer.serialize(root, callback)](#serializer_serialize) and [serializer.deserialize(xml, callback)](#serializer_deserialize) for specific examples.
+See [serializer.serialize(root, callback)](#serializer_serialize) and [serializer.deserialize(xml, callback)](#serializer_deserialize) for specific examples.
 
 ## <a name="serializer_behavior"></a> serializer.behavior
 
