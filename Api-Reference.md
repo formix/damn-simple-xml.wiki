@@ -37,7 +37,7 @@ DSX default behavior is to dump every object's fields as XML elements and any fi
 The constructor creates a serializer instance using the optional `behavior` object. The `behavior` supports two fields:
 
 ### arrays
-The **arrays** field is a map relating array element name and their child items. The key value must be the complete path to the corresponding field name, including all parents up to the XML root element name separated by dots(.). The value part is the name of the array item. 
+The **arrays** field is a map relating a *field path* with its child items. The key value must be the complete path to the corresponding field name, including all parents up to the XML root element name separated by dots(.) (that was the *field path* definition). The value part is the name of the array item. 
 
 *A `behavior` object example with two defined array fields:* 
 ```javascript
@@ -52,10 +52,24 @@ var serializer = new Serializer({
 
 **Explanations** 
 
-When _deserializing_ XML, when encountering the `employees` element inside the root name `organisation`, a JavaScript array will be created. When _serializing_, each childs of the `employees` will be serialized inside an `employee` element. The same goes for `customers`.
+When _deserializing_ XML and encountering the `employees` element inside the root element named `organisation`, a JavaScript array will be created and each child elements will be added to that array (regardless of the element and array item name). When _serializing_, each children of the `employees` will be serialized inside an `employee` XML element. The same goes for `customers`.
 
 ### attributes
+The `attributes` field is a map between a *field path* and an array of field names to be serialized as attributes within the parent element. An attribute can be of any basic type and of the `Date` type. Objects and arrays are prohibited and an error object will be returned in the callback function if such a field would be declared as an attribute. The `attribute` behavior have no effect on deserialization.
 
+*A `behavior` object example with attributes field definitions:* 
+```javascript
+var Serializer = require("damn-simple-xml");
+var serializer = new Serializer({
+  attributes: {
+    "organization.employees.employee.emails.email": ["type"]
+  }
+});
+```
+
+**Explanations**
+
+When _deserializing_ and encountering the field `type` inside the `email` field of the `organisation` object hierarchy, the attribute `type`will be added to the `email` element with its corresponding value between double quotes(").
 
 See   [serializer.serialize(root, callback)](#serializer_serialize) and [serializer.deserialize(xml, callback)](#serializer_deserialize) for specific examples.
 
