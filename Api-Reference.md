@@ -19,6 +19,10 @@ var serializer = new Serializer(
     }
 );
 ```
+<a name="test"></a>
+In the preceding example, the `serializer` constructor makes it tightly binded to the "organisation" structure and will probably fall back to the default behavior for a "product" object. DSX default behavior is to dump every object's fields as xml elements and any field named `_text` as inline text within the current xmls element. See the [general behavior](wiki/general-behavior) page for more information on the subject.
 
-The preceding `serializer` declaration is tightly binded to the "organisation" structure and will probably not work well on a product structure.
+
+
+
 
