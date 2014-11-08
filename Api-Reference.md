@@ -4,7 +4,7 @@ Damn Simple XML (DSX) is an XML serialization library meant to ease programmer's
 
 DSX library behavior is close to the behavior of the .NET serialization library. As of today, we already support a declarative way to specify attribute fields and array items. Moreover, there is currently a way to obtain interleaved text within a set of given node with the `_text` auto property. The next release shall support a fully declarative way to deserialize inline text like the `XmlTextAttribute` class does in .NET.
 
-The version 0.6 includes many breaking changes compared to the version 0.5 of the library. We did that to get back in-line with actual NodeJS existing standards and to standardize the declaration of field's attributes and array items. We are truly sorry for impacts on your project but since this is my first node open source project, I wanted to get inline with most obvious generally accepted standards like (err, callback) asynchronous function calls.
+The version 0.6 includes many breaking changes compared to the version 0.5 of the library. We did that to get back in-line with actual NodeJS existing standards and to ease declaration of field attributes and array items. We are truly sorry for impacts on your project but since this is my first node open source project, I wanted to get inline with most obvious generally accepted standards like (err, callback) asynchronous function calls as soon as possible.
 
 Just like in .NET serialization, a DSX serializer is declared for a particular type of object. Since Javascript is not typed and don't have attribute / annotation mechanism, we use the constructor to inform the serializer of what needs to be serialized as attribute and what are the name of arrays and array items. See this example:
 
@@ -20,14 +20,26 @@ var serializer = new Serializer(
 );
 ```
 
-In the preceding example, the `serializer` constructor makes it tightly binded to the "organisation" structure and will fall back to the default behavior for a "product" object. Note that behavior declaration must be fully qualified, which meand that the targetted field have to be named from the XML root stand point up to the field.
+In the preceding example, the `serializer` constructor makes it tightly binded to the "organisation" structure and will fall back to the default behavior for a "product" object. Note that behavior declaration must be fully qualified, which means that the targeted field have to be named from the XML root stand point up to the field.
 
 DSX default behavior is to dump every object's fields as XML elements and any field named `_text` as inline text within the current XML element. See the [general behavior](wiki/general-behavior) page for more information on the subject.
 
 ## Table of content
-* serializer
-  * constructor
-  * 
+* [serializer](#serializer)
+  * [constructor](#constructor)
+  * [serializer.options](#serializer_options)
+  * [serializer.serialize()](#serializer_serialize)
+  * [serializer.deserialize()](#serializer_deserialize)
 
+# <a name="serializer"></a> serializer
+The `serializer` object is 
+
+## <a name="constructor"></a> constructor()
+
+## <a name="serializer_options"></a> serializer.options
+
+## <a name="serializer_serialize"></a> serializer.serialize()
+
+## <a name="serializer_deserialize"></a> serializer.deserialize()
 
 
