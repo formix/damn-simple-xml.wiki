@@ -1,6 +1,6 @@
 Damn Simple XML
 ================
-Damn Simple XML (DSX) is an XML serialization library meant to ease programmer's life. To use this module, install it using `npm install damn-simple-xml` and then do `require("damn-simple-xml")` to obtain the serializer's constructor.
+Damn Simple XML (DSX) is an XML serialization library meant to ease programmer's life. To use this module, install it using `npm install damn-simple-xml` and then do `require("damn-simple-xml")` to obtain the serializer constructor.
 
 DSX behavior is similar to that of .NET serialization. As of today, we already support a declarative way to specify attribute fields and array items. Moreover, there is currently a way to obtain interleaved text within a set of given node with the `_text` auto property. The next release shall support a fully declarative way to deserialize inline text like the `XmlTextAttribute` class does in .NET.
 
