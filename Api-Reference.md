@@ -2,7 +2,7 @@ Damn Simple XML
 ================
 Damn Simple XML (DSX) is an XML serialization library meant to ease programmer's life. To use this module, install it using `npm install damn-simple-xml` and then do `require("damn-simple-xml")` to obtain the serializer's constructor.
 
-DSX library behavior is close to the behavior of the .NET serialization library. As of today, we already support a declarative way to specify attribute fields and array items. Moreover, there is currently a way to obtain interleaved text within a set of given node with the `_text` auto property. The next release shall support a fully declarative way to deserialize inline text like the `XmlTextAttribute` class does in .NET.
+DSX behavior is similar to that of .NET serialization. As of today, we already support a declarative way to specify attribute fields and array items. Moreover, there is currently a way to obtain interleaved text within a set of given node with the `_text` auto property. The next release shall support a fully declarative way to deserialize inline text like the `XmlTextAttribute` class does in .NET.
 
 The version 0.6 includes many breaking changes compared to the version 0.5 of the library. We did that to get back in-line with actual NodeJS existing standards and to ease declaration of field attributes and array items. We are truly sorry for impacts on your project but since this is my first node open source project, I wanted to get inline with most obvious generally accepted standards like (err, callback) asynchronous function calls as soon as possible.
 
@@ -26,17 +26,17 @@ DSX default behavior is to dump every object's fields as XML elements and any fi
 
 ## Table of content
 * [serializer](#serializer)
-  * [constructor](#constructor)
-  * [serializer.options](#serializer_options)
-  * [serializer.serialize()](#serializer_serialize)
-  * [serializer.deserialize()](#serializer_deserialize)
+  * [constructor(behavior)](#constructor)
+  * [serializer.behavior](#serializer_behavior)
+  * [serializer.serialize(root, callback)](#serializer_serialize)
+  * [serializer.deserialize(xml, callback)](#serializer_deserialize)
 
 # <a name="serializer"></a> serializer
-The `serializer` object is 
 
-## <a name="constructor"></a> constructor()
+## <a name="constructor"></a> constructor(behavior)
+The constructor creates serializer instance using the optional `behavior` object .
 
-## <a name="serializer_options"></a> serializer.options
+## <a name="serializer_behavior"></a> serializer.behavior
 
 ## <a name="serializer_serialize"></a> serializer.serialize()
 
