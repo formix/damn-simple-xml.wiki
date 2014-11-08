@@ -3,6 +3,6 @@ DSX stands for damn-simple-xml.
 
 The DSX project follows [Semantic Versioning 2.0](http://semver.org/) notation. My contact information and links to my other projects can be found at [formix.org](http://formix.org).
 
-[DSX Release Notes](wiki/Release-Notes)
+[Release Notes](wiki/Release-Notes)
 
-[DSX API Reference](wiki/api-reference)
+[API Reference](wiki/api-reference)
