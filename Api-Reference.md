@@ -89,7 +89,7 @@ Generates XML given the root name and data.
 
 ### parameters
 
-* **root**:
+* __root__:
   * **name**: The name of the root element where the data object will be serialized.
   * **data**: The object to be serialized.
 
