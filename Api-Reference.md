@@ -19,3 +19,4 @@ var serializer = new Serializer(
 ```
 
 The preceding `serializer` declaration is tightly binded to the "organisation" structure and will probably not work well on a product structure.
+
