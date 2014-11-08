@@ -40,11 +40,11 @@ The constructor creates a serializer instance using the optional `behavior` obje
   * arrays
   * attributes
 
-See the [constructor.behavior](#constructor_behavior) section for details.
+See the [serializer.behavior](#serializer_behavior) section for details.
 
 ## <a name="serializer_behavior"></a> serializer.behavior
 
-Tells `serialize` and `deserialize` methods how to behave with certains fields or XML elements.
+Tells `serialize` and `deserialize` methods how to behave with fields or XML elements. The `behavior`object contains two fields:
 
 ### arrays
 The **arrays** field is a map relating a *field path* with its child items. The key must be the complete path to the corresponding field name, including all parents up to the XML root element name separated by dots(.) (that was the *field path* definition). The value part is the name of the array item. 
