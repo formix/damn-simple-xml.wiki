@@ -60,8 +60,6 @@ var serializer = new Serializer({
 });
 ```
 
-**Explanations** 
-
 When _deserializing_ XML and encountering the `employees` element inside the root element named `organisation`, a JavaScript array will be created and each child elements will be added to that array (regardless of the element and array item name). When _serializing_, each children of the `employees` will be serialized inside an `employee` XML element. The same goes for `customers`.
 
 ### attributes
@@ -80,8 +78,6 @@ var serializer = new Serializer({
   }
 });
 ```
-
-**Explanations**
 
 When _deserializing_ and encountering the field `type` inside the `email` field of the `organization` object hierarchy, the attribute `type` will be added to the `email` element with its corresponding value between double quotes(").
 
