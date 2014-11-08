@@ -107,10 +107,10 @@ serializer.serialize({
   name: "employees",
   data: [
     {
-      name: "John Doe"
+      fullname: "John Doe"
     },
     {
-      name: "Jane Doe"
+      fullname: "Jane Doe"
     }
   ]
 ```
@@ -120,10 +120,10 @@ will result in (XML data is formatted for the example purpose):
 ```xml
 <employees>
   <employeesItem>
-    <name>John Doe</name>
+    <fullname>John Doe</fullname>
   </employeesItem>
   <employeesItem>
-    <name>Jane Doe</name>
+    <fullname>Jane Doe</fullname>
   </employeesItem>
 </employees>
 ```
