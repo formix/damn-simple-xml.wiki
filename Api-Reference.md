@@ -40,7 +40,7 @@ The constructor creates a serializer instance using the optional `behavior` obje
   * arrays
   * attributes
 
-See the [constructor.behavior](#constructor.behavior) section for details.
+See the [constructor.behavior](#constructor_behavior) section for details.
 
 ## <a name="serializer_behavior"></a> serializer.behavior
 
