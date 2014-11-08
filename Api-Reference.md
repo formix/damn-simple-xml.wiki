@@ -89,7 +89,7 @@ Serializes an object given the root informations.
 
 ### parameters
 
-* **root**:  
+* **root**:
   * **name**: The name of the root element where the data object will be serialized.
   * **data**: The object to be serialized.
 
