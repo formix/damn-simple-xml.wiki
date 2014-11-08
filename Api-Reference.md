@@ -6,7 +6,7 @@ DSX behavior is similar to that of .NET serialization. As of today, we already s
 
 The version 0.6 includes many breaking changes compared to the version 0.5 of the library. We did that to get back in-line with actual NodeJS existing standards and to ease declaration of field attributes and array items. We are truly sorry for impacts on your project but since this is my first node open source project, I wanted to get inline with most obvious generally accepted standards like (err, callback) asynchronous function calls as soon as possible.
 
-Just like in .NET serialization, a DSX serializer is declared for a particular type of object. Since Javascript is not typed and don't have attribute / annotation mechanism, we use the constructor to inform the serializer of what needs to be serialized as attribute and what are the name of arrays and array items. See this example:
+Just like in .NET serialization, a DSX serializer is declared for a particular type of object. Since Javascript is not typed and don't have (attribute)[http://stackoverflow.com/questions/20346/net-what-are-attributes] / (annotation)[http://docs.oracle.com/javase/1.5.0/docs/guide/language/annotations.html] mechanism, we use the constructor to inform the serializer of what needs to be serialized as attribute and what are the name of arrays and array items. See this example:
 
 ```javascript
 var Serializer = require("damn-simple-xml");
