@@ -20,7 +20,7 @@ var serializer = new Serializer(
 );
 ```
 
-In the preceding example, the `serializer` constructor makes it tightly binded to the "organization" structure and will fall back to the default behavior for a "product" object. Note that behavior declaration must be fully qualified, which means that the targeted field have to be named from the XML root stand point up to the field.
+In the preceding example, the `serializer` constructor makes it tightly binded to the "organization" structure and will fall back to the default behavior for any other object not having the correct structure. Note that behavior declaration must be fully qualified, which means that the targeted field have to be named from the XML root stand point up to the field.
 
 DSX default behavior is to dump every object's fields as XML elements and any field named `_text` as in-line text within the current XML element.
 
