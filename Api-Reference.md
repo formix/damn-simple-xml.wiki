@@ -115,6 +115,7 @@ serializer.serialize({
       fullname: "Jane Doe"
     }
   ]
+}
 ```
 
 will result in (XML data is formatted for the example purpose):
