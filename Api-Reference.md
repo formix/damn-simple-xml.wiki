@@ -239,4 +239,13 @@ var serializer = new Serializer({
 
 The `deserialize` function needs that the `arrays` object returns a "truish" value (non-null and non-empty string) when checking for `behavior.arrays[fieldPath]`. The actual array item name part is used only for serialization purpose.
 
-So given the `behavior` in the previous example, the resulting `employee.languages` field will turn back to the expected array.
+So given the `behavior` in the previous example, the resulting `employee.languages` field will turn back to the expected array:
+```javascript
+{
+  id: 123,
+  firstName: "John",
+  lastName: "Doe",
+  dateOfBirth: "1984-03-27T00:00:00.000Z",
+  languages: ["Java"]
+}
+```
