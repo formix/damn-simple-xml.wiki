@@ -7,4 +7,5 @@ The DSX project follows [Semantic Versioning 2.0](http://semver.org/) notation. 
 
 [Release Notes](wiki/Release-Notes)
 
-Current development branch: <img src="https://travis-ci.org/formix/damn-simple-xml.svg?branch=master" alt="Travis-CI">
+## Current development branch 
+<img src="https://travis-ci.org/formix/damn-simple-xml.svg?branch=master" alt="Travis-CI">
