@@ -47,7 +47,7 @@ See the [serializer.behavior](#serializer_behavior) section for details.
 Tells `serialize` and `deserialize` methods how to behave with fields or XML elements. The `behavior`object contains two fields:
 
 ### arrays
-The **arrays** field is a map relating a *field path* with its child items. The key must be the complete path to the corresponding field name, including all parents up to the XML root element name separated by dots(.) (that was the *field path* definition). The value part is the name of the array item. 
+The `arrays` field is a map relating a *field path* with its child items. The key must be the complete path to the corresponding field name, including all parents up to the XML root element name separated by dots(.) (that was the *field path* definition). The value part is the name of the array item. 
 
 *A `behavior` object example with two defined array fields:* 
 ```javascript
@@ -79,9 +79,7 @@ var serializer = new Serializer({
 });
 ```
 
-When _deserializing_ and encountering the field `type` inside the `email` field of the `organization` object hierarchy, the attribute `type` will be added to the `email` element with its corresponding value between double quotes(").
-
-See [serializer.serialize(root, callback)](#serializer_serialize) and [serializer.deserialize(xml, callback)](#serializer_deserialize) for specific examples.
+When *deserializing* and encountering the field `type` inside the `email` field of the `organization` object hierarchy, the attribute `type` will be added to the `email` element with its corresponding value between double quotes(").
 
 ## <a name="serializer_serialize"></a> serializer.serialize(root, callback)
 
@@ -89,7 +87,7 @@ Generates XML given the root name and data.
 
 ### parameters
 
-* **root**
+* <a name="root_object"></a>**root**
   * **name**: The name of the root element where the data object will be serialized.
   * **data**: The object to be serialized.
 * **callback**: a function(err, xml) called when the serialization is complete. If an error occurs, the `err` parameter will contain the an Error object detailing the issue. If successful, the err parameter will be null and the serialization result inside the `xml` parameter.
@@ -130,5 +128,9 @@ will result in (XML data is formatted for the example purpose):
 
 ## <a name="serializer_deserialize"></a> serializer.deserialize(xml, callback)
 
-Creates a JavaScript object based on the xml parameter.
+Creates a JavaScript object based on the `xml` parameter.
 
+### parameters
+
+* **xml:** The XML string to be deserialized into an object.
+* **callback:** a function(err, root) called when the serialization is complete. If an error occurs, the `err` parameter will contain the an Error object detailing the issue. If successful, the err parameter will be null and the deserialization result will be in the `root` object. See [root](#root_object) for the root object documentation.
