@@ -105,9 +105,13 @@ serializer.serialize({
   name: "employees",
   data: [
     {
+      id: 123,
+      department: "Marketting",
       fullname: "John Doe"
     },
     {
+      id: 456,
+      department: "Administration",
       fullname: "Jane Doe"
     }
   ]
@@ -118,11 +122,42 @@ will result in (XML data is formatted for the example purpose):
 ```xml
 <employees>
   <employeesItem>
+    <id>123</id>
+    <department>Marketting</department>
     <fullname>John Doe</fullname>
   </employeesItem>
   <employeesItem>
+    <id>456</id>
+    <department>Administration</department>
     <fullname>Jane Doe</fullname>
   </employeesItem>
+</employees>
+```
+
+The following example shows how to control both array names and attributes with the following `behavior` object given to the constructor:
+
+```javascript
+var Serializer = require("damn-simple-xml");
+var serializer = new Serializer({
+  arrays: {
+    "employees" : "employee"
+  },
+  attributes: {
+    "employees.employee": ["id", "department"]
+  }
+});
+```
+
+will result in:
+
+```xml
+<employees>
+  <employee id="123" department="Marketting">
+    <fullname>John Doe</fullname>
+  </employee>
+  <employee id="456" department="Administration">
+    <fullname>Jane Doe</fullname>
+  </employee>
 </employees>
 ```
 
@@ -133,4 +168,35 @@ Creates a JavaScript object based on the `xml` parameter.
 ### parameters
 
 * **xml:** The XML string to be deserialized into an object.
-* **callback:** a function(err, root) called when the serialization is complete. If an error occurs, the `err` parameter will contain the an Error object detailing the issue. If successful, the err parameter will be null and the deserialization result will be in the `root` object. See [root](#root_object) for the root object documentation.
+* **callback:** a function(err, root) called when the deserialization is complete. If an error occurs, the `err` parameter will contain the an Error object detailing the issue. If successful, the err parameter will be null and the deserialization result will be in the `root` object. See [root](#root_object) object documentation.
+
+### behavior
+
+Deserialization will consider all attributes and sub nodes of the current element as fields of the currently deserialized object. Each values are parsed and automatically cast to the type they are the most likely to be.
+
+In the absence of a corresponding `behavior.arrays` *field path* definition, when an XML element is encountered and there is already a corresponding field in the deserialized object, the parent field is changed from an object to an array containing both XML elements. Each other child element will then be deserialized as an array item of the current field, regardless of its name. This behavior is called *automatic array discovery*. This example should make that point clear:
+
+XML string:
+```xml
+<employee id="123">
+  <firstName>John</firstName>
+  <lastName>Doe</lastName>
+  <dateOfBirth>1984-03-12T00:00:00.000Z</dateOfBirth>
+  <languages>
+    <language>Java</language>
+    <language>C++</language>
+    <language>C#</language>
+    <language>JavaScript</language>
+  </languages>
+</employee>
+```
+`root.data`:
+```javascript
+{
+    id: 123,
+    firstName: "John",
+    lastName: "Doe",
+    dateOfBirth: "1984-03-27T00:00:00.000Z",
+    languages: ["Java", "C++", "C#", "JavaScript"]
+}
+```
