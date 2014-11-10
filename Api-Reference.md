@@ -94,7 +94,7 @@ Generates XML given the root name and data.
 
 ### behavior
 
-*Warning! The actual `serialize(root, callback)` method is synchronous. It will block execution until the callback function provided terminate its execution. We are actually working to make it asynchronous for the next release.*
+*Warning! The version 0.6.0 `serialize(root, callback)` method is synchronous. It will block execution until the callback function provided terminate its execution. We are actually working to make it asynchronous for the next release.*
 
 The serialization dumps every elements one after the other in one long line. This is a design choice. We consider XML content beatification out of scope of the current library. To make the resulting XML human readable (quite easier to debug), just copy-paste the resulting XML data inside [Notepad++](http://notepad-plus-plus.org) and format it using the XML plug-in. If you are working on some other OS than Windows (as I do most of the time) there is a plethora of XML formatter around the Web for your convenience.
 
