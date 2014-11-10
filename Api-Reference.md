@@ -28,8 +28,8 @@ DSX default behavior is to dump every object's fields as XML elements and any fi
 * [serializer](#serializer)
   * [constructor([behavior])](#constructor)
   * [serializer.behavior](#serializer_behavior)
-  * [serializer.serialize(root, callback)](#serializer_serialize)
   * [serializer.deserialize(xml, callback)](#serializer_deserialize)
+  * [serializer.serialize(root, callback)](#serializer_serialize)
 
 # <a name="serializer"></a> serializer
 
