@@ -193,10 +193,47 @@ XML string:
 `root.data`:
 ```javascript
 {
-    id: 123,
-    firstName: "John",
-    lastName: "Doe",
-    dateOfBirth: "1984-03-27T00:00:00.000Z",
-    languages: ["Java", "C++", "C#", "JavaScript"]
+  id: 123,
+  firstName: "John",
+  lastName: "Doe",
+  dateOfBirth: "1984-03-27T00:00:00.000Z",
+  languages: ["Java", "C++", "C#", "JavaScript"]
 }
 ```
+Given the absence of a second element with the same name, the following deserialized object will occurs:
+```xml
+<employee id="123">
+  <firstName>John</firstName>
+  <lastName>Doe</lastName>
+  <dateOfBirth>1984-03-12T00:00:00.000Z</dateOfBirth>
+  <languages>
+    <language>Java</language>
+  </languages>
+</employee>
+```
+`root.data`:
+```javascript
+{
+  id: 123,
+  firstName: "John",
+  lastName: "Doe",
+  dateOfBirth: "1984-03-27T00:00:00.000Z",
+  languages: {
+    language: "Java"  
+  }
+}
+```
+
+To prevent this, all arrays should be declared beforehand with the following `behavior.arrays`:
+```javascript
+var Serializer = require("damn-simple-xml");
+var serializer = new Serializer({
+  arrays: {
+    "employee.languages": "language"
+  }
+})
+```
+
+The `deserialize` function needs that the `arrays` object returns a "truish" value (non-null and non-empty string) when checking for `behavior.arrays[fieldPath]`. The actual array item name part is used only for serialization purpose.
+
+So given the `behavior` in the previous example, the resulting `employee.languages` field will turn back to the expected array.
