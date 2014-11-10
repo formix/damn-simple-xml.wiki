@@ -1,6 +1,6 @@
 Damn Simple XML
 ================
-Damn Simple XML (DSX) is an XML serialization library meant to ease programmer's life. To use this module, install it using `npm install damn-simple-xml` and then do `require("damn-simple-xml")` to obtain the serializer constructor.
+Damn Simple XML (DSX) is an XML serialization library meant to simplify programmer's life. To use this module, install it using `npm install damn-simple-xml` and then do `require("damn-simple-xml")` to obtain the serializer constructor.
 
 DSX behavior is similar to that of .NET serialization. As of today, we already support a declarative way to specify attribute fields and array items. Moreover, there is currently a way to obtain interleaved text within a set of given node with the `_text` auto property. The next release shall support a fully declarative way to deserialize inline text like the `XmlTextAttribute` class does in .NET.
 
@@ -209,7 +209,7 @@ Generates XML given the root name and data.
 
 ### behavior
 
-*Warning! The version 0.6.0 `serialize(root, callback)` method is synchronous. It will block execution until the callback function provided terminate its execution. We are actually working to make it asynchronous for the next release.*
+*Warning! The version 0.6.0 `serialize(root, callback)` method is synchronous. It will block execution until the xml string is completely created then add the callback function provided to `process.nextTick()` method. We are actually working to make it fully asynchronous for the next release.*
 
 The serialization dumps every elements one after the other in one long line. This is a design choice. We consider XML content beatification out of scope of the current library. To make the resulting XML human readable (quite easier to debug), just copy-paste the resulting XML data inside [Notepad++](http://notepad-plus-plus.org) and format it using the XML plug-in. If you are working on some other OS than Windows (as I do most of the time) there is a plethora of XML formatter around the Web for your convenience.
 
