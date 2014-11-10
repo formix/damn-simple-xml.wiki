@@ -81,89 +81,6 @@ var serializer = new Serializer({
 
 When *deserializing* and encountering the field `type` inside the `email` field of the `organization` object hierarchy, the attribute `type` will be added to the `email` element with its corresponding value between double quotes(").
 
-## <a name="serializer_serialize"></a> serializer.serialize(root, callback)
-
-Generates XML given the root name and data.
-
-### parameters
-
-* <a name="root_object"></a>**root**
-  * **name**: The name of the root element where the data object will be serialized.
-  * **data**: The object to be serialized.
-* **callback**: a function(err, xml) called when the serialization is complete. If an error occurs, the `err` parameter will contain the an Error object detailing the issue. If successful, the err parameter will be null and the serialization result inside the `xml` parameter.
-
-### behavior
-
-*Warning! The version 0.6.0 `serialize(root, callback)` method is synchronous. It will block execution until the callback function provided terminate its execution. We are actually working to make it asynchronous for the next release.*
-
-The serialization dumps every elements one after the other in one long line. This is a design choice. We consider XML content beatification out of scope of the current library. To make the resulting XML human readable (quite easier to debug), just copy-paste the resulting XML data inside [Notepad++](http://notepad-plus-plus.org) and format it using the XML plug-in. If you are working on some other OS than Windows (as I do most of the time) there is a plethora of XML formatter around the Web for your convenience.
-
-By default, if no `behavior` object is specified at construction, the `root.data` object will be serialized in a `root.name` element. After that, each fields of the `root.data` object will be recursively serialized in an element of the same name.
-
-When serializing, if there is no array field definition corresponding to the current array field name in the serializer `behavior` object, array items will be named according to the parent item name concatenated with "Item". For example:
-
-```javascript
-serializer.serialize({
-  name: "employees",
-  data: [
-    {
-      id: 123,
-      department: "Marketting",
-      fullname: "John Doe"
-    },
-    {
-      id: 456,
-      department: "Administration",
-      fullname: "Jane Doe"
-    }
-  ]
-});
-```
-
-will result in (XML data is formatted for the example purpose):
-
-```xml
-<employees>
-  <employeesItem>
-    <id>123</id>
-    <department>Marketting</department>
-    <fullname>John Doe</fullname>
-  </employeesItem>
-  <employeesItem>
-    <id>456</id>
-    <department>Administration</department>
-    <fullname>Jane Doe</fullname>
-  </employeesItem>
-</employees>
-```
-
-The following example shows how to control both array names and attributes with the following `behavior` object given to the constructor:
-
-```javascript
-var Serializer = require("damn-simple-xml");
-var serializer = new Serializer({
-  arrays: {
-    "employees" : "employee"
-  },
-  attributes: {
-    "employees.employee": ["id", "department"]
-  }
-});
-```
-
-will result in:
-
-```xml
-<employees>
-  <employee id="123" department="Marketting">
-    <fullname>John Doe</fullname>
-  </employee>
-  <employee id="456" department="Administration">
-    <fullname>Jane Doe</fullname>
-  </employee>
-</employees>
-```
-
 ## <a name="serializer_deserialize"></a> serializer.deserialize(xml, callback)
 
 Creates a JavaScript object based on the `xml` parameter.
@@ -248,4 +165,116 @@ So given the `behavior` in the previous example, the resulting `employee.languag
   dateOfBirth: "1984-03-27T00:00:00.000Z",
   languages: ["Java"]
 }
+```
+
+When in-line text is encountered within a set of XML element or inside an element with at least one attribute, a field named `_text` will be automatically created for the current object with the trimmed text. Each in-line text met thereafter will be trimmed and concatenated with a space to the `_text` field.
+
+```xml
+<employee>
+  this is
+  <firstName>John</firstName>
+  some text
+  <lastName>Doe</lastName>
+  interleaved with
+  <email type="personal">john.doe@nobody.com</email>
+  elements
+</employee>
+```
+
+Will result in:
+```javascript
+{
+  _text: "This is some text interleaved with elements",
+  name: "employee",
+  data: {
+    firstName: "John",
+    lastName: "Doe",
+    email: {
+      type: "personal",
+      _text: "john.doe@nobody.com"
+    }
+  }
+```
+
+## <a name="serializer_serialize"></a> serializer.serialize(root, callback)
+
+Generates XML given the root name and data.
+
+### parameters
+
+* <a name="root_object"></a>**root**
+  * **name**: The name of the root element where the data object will be serialized.
+  * **data**: The object to be serialized.
+* **callback**: a function(err, xml) called when the serialization is complete. If an error occurs, the `err` parameter will contain the an Error object detailing the issue. If successful, the err parameter will be null and the serialization result inside the `xml` parameter.
+
+### behavior
+
+*Warning! The version 0.6.0 `serialize(root, callback)` method is synchronous. It will block execution until the callback function provided terminate its execution. We are actually working to make it asynchronous for the next release.*
+
+The serialization dumps every elements one after the other in one long line. This is a design choice. We consider XML content beatification out of scope of the current library. To make the resulting XML human readable (quite easier to debug), just copy-paste the resulting XML data inside [Notepad++](http://notepad-plus-plus.org) and format it using the XML plug-in. If you are working on some other OS than Windows (as I do most of the time) there is a plethora of XML formatter around the Web for your convenience.
+
+By default, if no `behavior` object is specified at construction, the `root.data` object will be serialized in a `root.name` element. After that, each fields of the `root.data` object will be recursively serialized in an element of the same name.
+
+When serializing, if there is no array field definition corresponding to the current array field name in the serializer `behavior` object, array items will be named according to the parent item name concatenated with "Item". For example:
+
+```javascript
+serializer.serialize({
+  name: "employees",
+  data: [
+    {
+      id: 123,
+      department: "Marketting",
+      fullname: "John Doe"
+    },
+    {
+      id: 456,
+      department: "Administration",
+      fullname: "Jane Doe"
+    }
+  ]
+});
+```
+
+will result in (XML data is formatted for the example purpose):
+
+```xml
+<employees>
+  <employeesItem>
+    <id>123</id>
+    <department>Marketting</department>
+    <fullname>John Doe</fullname>
+  </employeesItem>
+  <employeesItem>
+    <id>456</id>
+    <department>Administration</department>
+    <fullname>Jane Doe</fullname>
+  </employeesItem>
+</employees>
+```
+
+The following example shows how to control both array names and attributes with the following `behavior` object given to the constructor:
+
+```javascript
+var Serializer = require("damn-simple-xml");
+var serializer = new Serializer({
+  arrays: {
+    "employees" : "employee"
+  },
+  attributes: {
+    "employees.employee": ["id", "department"]
+  }
+});
+```
+
+will result in:
+
+```xml
+<employees>
+  <employee id="123" department="Marketting">
+    <fullname>John Doe</fullname>
+  </employee>
+  <employee id="456" department="Administration">
+    <fullname>Jane Doe</fullname>
+  </employee>
+</employees>
 ```
