@@ -1,3 +1,15 @@
+### [0.6.0 (2014-11-10)](https://github.com/formix/damn-simple-xml/issues?q=milestone%3A%22Deserialization+support+all+XML+tags+%28version+0.6%29%22)
+* **Serialization**
+* Changed License to MIT
+* _text fields are now deserialized by trimming and then concatenating the string content with a space
+* Code simplification (usage of a default behavior object)
+* Updated documentation
+* Serialization of _text fields
+* **breaking** Changed *deserialize* callback to `function(err, pair)`
+* **breaking** Updated the way arrays are specified
+* Added a way to specify attributes in the behavior object
+
+
 ### 0.5.7 (2014-10-14)
 * Added support for node-text-node and text-node-text sequences in XML.
 
