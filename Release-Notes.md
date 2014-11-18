@@ -4,7 +4,7 @@
 * **Breaking change**: modified the way arrays are specified
 * Added a way to specify attributes in the behavior object
 * _text fields are now deserialized by trimming and then concatenating the string content with a space
-* Code simplification (usage of a default behavior object)
+* Code simplification (usage of a default `behavior` object)
 * Updated documentation
 * Changed License to MIT
 
