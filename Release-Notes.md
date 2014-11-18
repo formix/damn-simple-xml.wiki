@@ -5,8 +5,8 @@
 * Code simplification (usage of a default behavior object)
 * Updated documentation
 * Serialization of _text fields
-* **breaking** Changed *deserialize* callback to `function(err, pair)`
-* **breaking** Updated the way arrays are specified
+* **Breaking change**: *deserialize* callback to `function(err, pair)`
+* **Breaking change**: modified the way arrays are specified
 * Added a way to specify attributes in the behavior object
 
 
