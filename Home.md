@@ -1,5 +1,5 @@
-Damns Simple XML Documentation
-==============================
+Damns Simple XML
+================
 *In any text on the web from now on, DSX stands for damn-simple-xml.*
 
 The DSX project follows [Semantic Versioning 2.0](http://semver.org/) notation. My contact information and links to my other projects can be found at [formix.org](http://formix.org).
