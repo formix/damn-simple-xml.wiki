@@ -1,6 +1,6 @@
 Damns Simple XML Serializer
 ===========================
-*In any text on the web from now on, DSXS stands for Damn Simple XML Serializer.*
+*In any text on the web from now on, DSX or DSXS stands for Damn Simple XML Serializer.*
 
 The DSXS project follows [Semantic Versioning 2.0](http://semver.org/) notation. My contact information and links to my other projects can be found at [formix.org](http://formix.org).
 
