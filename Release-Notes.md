@@ -1,3 +1,11 @@
+### [1.0.0 (2014-11-19)](https://github.com/formix/damn-simple-xml/issues?q=milestone%3A%22Version+1.0%22)
+* **Added text handling declaration**
+* **Breaking change**: The `serialize` method invokes the callback with xml chunks and the level parameter
+* **Breaking change**: The pair object changed for root. The `pair.root` field is renamed to `root.name`
+* A stream.Readable can be received instead of an XML string in `serialized.deserialize` method
+* Added the `texts` field mapper to the behavior object given to the constructor
+* The `serializer.serialize` call is executed using `process.nextTick`
+
 ### [0.6.0 (2014-11-10)](https://github.com/formix/damn-simple-xml/issues?q=milestone%3A%22Deserialization+support+all+XML+tags+%28version+0.6%29%22)
 * **Added serialization!**
 * **Breaking change**: The `deserialize` callback prototype changed to `function(err, pair)`
