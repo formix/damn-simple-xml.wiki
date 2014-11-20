@@ -1,15 +1,15 @@
-Damns Simple XML
-================
-*In any text on the web from now on, DSX stands for Damn Simple XML.*
+Damns Simple XML Serializer
+===========================
+*In any text on the web from now on, DSXS stands for Damn Simple XML Serializer.*
 
-The DSX project follows [Semantic Versioning 2.0](http://semver.org/) notation. My contact information and links to my other projects can be found at [formix.org](http://formix.org).
+The DSXS project follows [Semantic Versioning 2.0](http://semver.org/) notation. My contact information and links to my other projects can be found at [formix.org](http://formix.org).
 
 ## Current development branch 
 <img src="https://travis-ci.org/formix/damn-simple-xml.svg?branch=master" alt="Travis-CI">
 
 Introduction
 ================
-Damn Simple XML (DSX) is an XML serialization library meant to simplify programmer's life. To use this module, install it using `npm install damn-simple-xml` and then do `require("damn-simple-xml")` to obtain the serializer constructor.
+Damn Simple XML Serializer (DSXS) is an XML serialization library meant to simplify programmer's life. To use this module, install it using `npm install damn-simple-xml` and then do `require("damn-simple-xml")` to obtain the serializer constructor.
 
 DSX behavior is similar to that of .NET serialization. As of today, we already support a declarative way to specify attribute fields and array items. Moreover, there is currently a way to obtain interleaved text within a set of given node with the `_text` auto property. The 1.0.0 release now supports a fully declarative way to deserialize inline text like the `XmlTextAttribute` class does in .NET.
 
