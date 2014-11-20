@@ -112,7 +112,7 @@ Creates a JavaScript object based on the `xml` parameter.
 
 ### parameters
 
-* **xml:** The XML string to be deserialized into an object.
+* **xml:** The XML input data to be deserialized into an object. This parameter can be either a string or a [stream.Readable](http://nodejs.org/api/stream.html#stream_class_stream_readable) instance.
 * **callback:** a function(err, root) called when the deserialization is complete. If an error occurs, the `err` parameter will contain the an Error object detailing the issue. If successful, the err parameter will be null and the deserialization result will be in the `root` object. See [root](#root_object) object documentation.
 
 ### behavior
