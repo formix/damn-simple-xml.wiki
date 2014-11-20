@@ -6,7 +6,7 @@ DSX behavior is similar to that of .NET serialization. As of today, we already s
 
 The version 0.6 includes many breaking changes compared to the version 0.5 of the library. We did that to get back in-line with actual NodeJS existing standards and to ease declaration of field attributes and array items. We are truly sorry for impacts on your project but since this is my first node open source project, I wanted to get inline with most obvious generally accepted standards like (err, callback) asynchronous function calls as soon as possible. Breaking changes are in-line with [Semantic Versioning 2.0](http://semver.org/) specifications for product version 0.x but its always a mess for the good coder who wants to stay on top.
 
-The version 1.0 contains two breaking changes compared to version 0.6. First, when serializing or deserializing, former DSX versions needed/received a "root" object having the following interface {root:"", data:""}. Now this "root" object has the following interface: {name:"", data""} which made DSX's code clearer and more consistent. The second breaking change is behavioral. The serialize callback prototype is now `function(err, xmlpart, level)` where `xmlpart` is a partial XML string that have to be concatenated to a master XML or can be streamed directly to any other stream. When the level parameter reaches 0, it means that the serializer work is over. Consult the [Behavior](#serializer_serialize_behavior) section of [serializer.serialize(root, callback)](#serializer_serialize) function for more details.
+The version 1.0 contains two breaking changes compared to version 0.6. First, when serializing or deserializing, former DSX versions needed/received a "root" object having the following interface: {root:"", data:""}. Now this "root" object has the following interface: {name:"", data:""} which made DSX's code clearer and more consistent. The second breaking change is behavioral. The serialize callback prototype is now `function(err, xmlpart, level)` where `xmlpart` is a partial XML string that have to be concatenated to a master XML or can be sent directly to any other stream. When the level parameter reaches 0, it means that the serializer work is over. Consult the [Behavior](#serializer_serialize_behavior) section of [serializer.serialize(root, callback)](#serializer_serialize) function for more details.
 
 Just like in .NET serialization, a DSX serializer is declared for a particular type of object. Since Javascript is not typed and don't have [attribute](http://stackoverflow.com/questions/20346/net-what-are-attributes) / [annotation](http://docs.oracle.com/javase/1.5.0/docs/guide/language/annotations.html) mechanism, we use the constructor to inform the serializer of what needs to be serialized as attribute, which fields are to be dumped directly as text in the parent node, what are the name of arrays and array items. See this example:
 
@@ -44,6 +44,7 @@ The constructor creates a serializer instance using the optional `behavior` obje
 * behavior
   * arrays
   * attributes
+  * texts
 
 See the [serializer.behavior](#serializer_behavior) section for details.
 
@@ -52,7 +53,7 @@ See the [serializer.behavior](#serializer_behavior) section for details.
 Tells `serialize` and `deserialize` methods how to behave with fields or XML elements. The `behavior`object contains two fields:
 
 ### arrays
-The `arrays` field is a map relating a *field path* with its child items. The key must be the complete path to the corresponding field name, including all parents up to the XML root element name separated by dots(.) (that was the *field path* definition). The value part is the name of the array item. 
+The array mappers relate a *field path* with its child item name. The key must be the complete path to the corresponding field name, including all parents up to the XML root element name separated by dots(.) (that was the *field path* definition). The value part is the name of the array item. 
 
 *A `behavior` object example with two defined array fields:* 
 ```javascript
@@ -65,10 +66,10 @@ var serializer = new Serializer({
 });
 ```
 
-When _deserializing_ XML and encountering the `employees` element inside the root element named `organisation`, a JavaScript array will be created and each child elements will be added to that array (regardless of the element and array item name). When _serializing_, each children of the `employees` will be serialized inside an `employee` XML element. The same goes for `customers`.
+When *deserializing* XML and encountering the `employees` element inside the root element named `organisation`, a JavaScript array will be created and each child elements will be added to that array (regardless of the element and array item name). When *serializing*, each children of the `employees` will be serialized inside an `employee` XML element. The same goes for `customers`.
 
 ### attributes
-The `attributes` field is a map between a *field path* and an array of field names to be serialized as attributes within the parent element. An attribute can be of any basic type and of the `Date` type. Objects and arrays are prohibited and an error object will be returned in the callback function if such a field would be declared as an attribute. The `attribute` behavior have no effect on deserialization.
+The attribute mappers relate a *field path* and an array of field names to be serialized as attributes within the parent element. An attribute can be of any basic type and of the `Date` type. Objects and arrays are prohibited and an error object will be returned in the callback function if such a field would be declared as an attribute. The `attribute` behavior have no effect on deserialization.
 
 *A `behavior` object example with attributes field definitions:* 
 ```javascript
@@ -85,6 +86,25 @@ var serializer = new Serializer({
 ```
 
 When *deserializing* and encountering the field `type` inside the `email` field of the `organization` object hierarchy, the attribute `type` will be added to the `email` element with its corresponding value between double quotes(").
+
+### texts
+The text mappers relate field path to the field inside of it that will be dumped directly as text without enclosing tags. Object and array fields are prohibited
+and an Error object will be sent to the callback function if such fields where to be declared as text. Any non-string fields will be stringified. Date type will be ISOStringified (I mean... yeah... you know).
+
+*A `behavior` object with texts field definition*
+```javascript
+var Serializer = require("damn-simple-xml");
+var serializer = new Serializer({
+  arrays: {
+    "organization.employees": "employee",
+  }
+  attributes: {
+    "organization.employees.employee": "notes"
+  }
+});
+```
+
+When *serializing* using the previous `serializer`, the content of the `notes` field from the employee field will be dumped directly as text within the employee node. When *deserializing*, any text directly encountered within the employee element will be concatenated in the `notes` field, separated by spaces.
 
 ## <a name="serializer_deserialize"></a> serializer.deserialize(xml, callback)
 
@@ -172,11 +192,11 @@ So given the `behavior` in the previous example, the resulting `employee.languag
 }
 ```
 
-When in-line text is encountered within a set of XML element or inside an element with at least one attribute, a field named `_text` will be automatically created for the current object with the trimmed text. Each in-line text met thereafter will be trimmed and concatenated with a space to the `_text` field.
+When in-line text is encountered within a set of XML element or inside an element with at least one attribute, a field named `_text` will be automatically created for the current object with the trimmed text. Each in-line text met thereafter will be trimmed and concatenated with a space to the `_text` field. If a `texts` field path is mapped to a field name, instead of using the default `_text` field, the specified field name will be used.
 
 ```xml
 <employee>
-  this is
+  This is
   <firstName>John</firstName>
   some text
   <lastName>Doe</lastName>
@@ -210,15 +230,13 @@ Generates XML given the root name and data.
 * <a name="root_object"></a>**root**
   * **name**: The name of the root element where the data object will be serialized.
   * **data**: The object to be serialized.
-* **callback**: a function(err, xml) called when the serialization is complete. If an error occurs, the `err` parameter will contain the an Error object detailing the issue. If successful, the err parameter will be null and the serialization result inside the `xml` parameter.
+* **callback**: a function(err, xmlpart, level) called during serialization each time some XML text is available. If an error occurs, the `err` parameter will contain the an Error object detailing the issue. When invoked during serialization, the level parameter value will be above 0. Once the level reaches 0, it means that the serialization is over.
 
 ### <a name="serializer_serialize_behavior"></a>behavior
 
-*Warning! The version 0.6.0 `serialize(root, callback)` method is synchronous. It will block execution until the xml string is completely created then add the callback function provided to `process.nextTick()` method. We are actually working to make it fully asynchronous for the next release.*
-
 The serialization dumps every elements one after the other in one long line. This is a design choice. We consider XML content beatification out of scope of the current library. To make the resulting XML human readable (quite easier to debug), just copy-paste the resulting XML data inside [Notepad++](http://notepad-plus-plus.org) and format it using the XML plug-in. If you are working on some other OS than Windows (as I do most of the time) there is a plethora of XML formatter around the Web for your convenience.
 
-By default, if no `behavior` object is specified at construction, the `root.data` object will be serialized in a `root.name` element. After that, each fields of the `root.data` object will be recursively serialized in an element of the same name.
+By default, if no `behavior` object is specified at construction, the `root.data` object will be serialized in a `root.name` element. After that, each fields of the `root.data` object will be recursively serialized in an element of the same name. When `_text` element is encountered, it is dumped in the parent element without enclosing XML tags.
 
 When serializing, if there is no array field definition corresponding to the current array field name in the serializer `behavior` object, array items will be named according to the parent item name concatenated with "Item". For example:
 
