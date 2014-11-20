@@ -270,3 +270,23 @@ will result in:
   </employee>
 </employees>
 ```
+It is important to note that the serialization callback is called repetitively with many XML string chunks (`xmlpart` paramter). To construct the whole XML document, simply concatenate all chunks in one master variable until the callback is invoked with the `level` parameter value at 0. This indicate that the serialization is over for the current serialization process.
+
+*Serialization callback example*
+```javascript
+var xml = "";
+serializer.serialize({
+  name: "employees",
+  data: employeeList
+}, function(err, xmlpart, level) {
+  if (err) {
+    console.log(err);
+    return;
+  }
+  xml += xmlpart;
+  if (level === 0) {
+    // We are done serializing! Lets see what our XML look like.
+    console.log(xml);
+  }
+});
+```
