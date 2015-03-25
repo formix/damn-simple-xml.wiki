@@ -270,7 +270,7 @@ will result in:
   </employee>
 </employees>
 ```
-It is important to note that the serialization callback is called repetitively as soon as a XML string chunks is available (`xmlpart` paramter). To construct the whole XML document, simply concatenate all chunks in one master variable until the callback is invoked with the `level` parameter value at 0. This indicate that the serialization is over for the current serialization process.
+It is important to note that the serialization callback is called repetitively as soon as a XML string chunks is available (`xmlpart` paramter). To construct the whole XML document, simply concatenate all chunks in one master variable. Dumping to a stream would be a great option as well. When done, the callback will be invoked with the `level` parameter value at 0. It indicates that the serialization is over for the current serialization function call.
 
 *Serialization callback example*
 ```javascript
