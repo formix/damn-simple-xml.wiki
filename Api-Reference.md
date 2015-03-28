@@ -13,6 +13,7 @@ The constructor creates a serializer instance using the optional `behavior` obje
 * behavior
   * arrays
   * attributes
+  * cdatas
   * texts
 
 See the [serializer.behavior](#serializer_behavior) section for details.
@@ -55,6 +56,20 @@ var serializer = new Serializer({
 ```
 
 When *deserializing* and encountering the field `type` inside the `email` field of the `organization` object hierarchy, the attribute `type` will be added to the `email` element with its corresponding value between double quotes(").
+
+### cdatas (since 1.1.2)
+
+When serializing, fields marked as "cdata" will be rendered with the surrounding "<![CDATA[" and "]]>" markers. The "cdatas" field of the `behavior` object are declared as a path to an object fields and an array of fields that should be serialized as CDATA. For example:
+
+```javascript
+var behavior = {
+  cdatas: {
+    "employees.employee": ["notes", "remarks"]
+  }
+}
+```
+
+In the previous example, fields "notes" and "remarks" from the "employee" object will both be serialized as CDATA.
 
 ### texts
 The text mappers relate field path to the field inside of it that will be dumped directly as text without enclosing tags. Object and array fields are prohibited
