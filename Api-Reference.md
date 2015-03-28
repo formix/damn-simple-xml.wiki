@@ -62,11 +62,11 @@ When *deserializing* and encountering the field `type` inside the `email` field 
 When serializing, fields marked as "cdata" will be rendered with the surrounding "<![CDATA[" and "]]>" markers. The "cdatas" field of the `behavior` object are declared as a path to an object field and an array of fields that should be serialized as CDATA. For example:
 
 ```javascript
-var behavior = {
+var serialized = new Serializer({
   cdatas: {
     "employees.employee": ["notes", "remarks"]
   }
-}
+});
 ```
 
 In the previous example, fields "notes" and "remarks" from the "employee" object will both be serialized as CDATA.
