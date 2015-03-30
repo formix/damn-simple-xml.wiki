@@ -1,3 +1,6 @@
+### [1.1.2 (2015-03-28)](https://github.com/formix/damn-simple-xml/releases/tag/1.1.2)
+* Added CDATA handling in serialization.
+
 ### [1.1.1 (2015-03-26)](https://github.com/formix/damn-simple-xml/releases/tag/1.1.1)
 * Improved the deserialize asynchronous calls
 
