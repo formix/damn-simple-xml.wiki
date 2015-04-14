@@ -1,4 +1,4 @@
-Damns Simple XML Serializer
+Damns Simple XML Serializer (1.1.x)
 ===========================
 *In any text on the web from now on, DSX or DSXS stands for Damn Simple XML Serializer.*
 
