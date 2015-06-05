@@ -38,6 +38,8 @@ var serializer = new Serializer({
 
 When *deserializing* XML and encountering the `employees` element inside the root element named `organisation`, a JavaScript array will be created and each child elements will be added to that array (regardless of the element and array item name). When *serializing*, each children of the `employees` will be serialized inside an `employee` XML element. The same goes for `customers`.
 
+#### Any Depth Declarators
+
 It is also possible to declare an element name to be deserialized as an array at any depth within the XML path. To do that use the "*." declaration prior to the element name you want to define as an array. For example:
 
 ```javascript
