@@ -76,7 +76,8 @@ When *deserializing* and encountering the field `type` inside the `email` field 
 
 *Not yet supported*
 
-### cdatas (since 1.1.2)
+### cdatas 
+(since 1.1.2)
 
 When serializing, fields marked as "cdata" will be rendered with the surrounding "<![CDATA[" and "]]>" markers. The "cdatas" field of the `behavior` object are declared as a path to an object field and an array of fields that should be serialized as CDATA. For example:
 
