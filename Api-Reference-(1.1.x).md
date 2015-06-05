@@ -38,7 +38,7 @@ var serializer = new Serializer({
 
 When *deserializing* XML and encountering the `employees` element inside the root element named `organisation`, a JavaScript array will be created and each child elements will be added to that array (regardless of the element and array item name). When *serializing*, each children of the `employees` will be serialized inside an `employee` XML element. The same goes for `customers`.
 
-#### Any Depth Declarators
+#### Any Depth Declarator
 
 It is also possible to declare an element name to be deserialized as an array at any depth within the XML path. To do that use the "*." declaration prior to the element name you want to define as an array. For example:
 
@@ -71,6 +71,10 @@ var serializer = new Serializer({
 
 When *deserializing* and encountering the field `type` inside the `email` field of the `organization` object hierarchy, the attribute `type` will be added to the `email` element with its corresponding value between double quotes(").
 
+#### Any Depth Declarator
+
+*Not yet supported*
+
 ### cdatas (since 1.1.2)
 
 When serializing, fields marked as "cdata" will be rendered with the surrounding "<![CDATA[" and "]]>" markers. The "cdatas" field of the `behavior` object are declared as a path to an object field and an array of fields that should be serialized as CDATA. For example:
@@ -84,6 +88,10 @@ var serialized = new Serializer({
 ```
 
 In the previous example, fields "notes" and "remarks" from the "employee" object will both be serialized as CDATA.
+
+#### Any Depth Declarator
+
+*Not yet supported*
 
 ### texts
 The text mappers relate field path to the field inside of it that will be dumped directly as text without enclosing tags. Object and array fields are prohibited
@@ -103,6 +111,10 @@ var serializer = new Serializer({
 ```
 
 When *serializing* using the previous `serializer`, the content of the `notes` field from the employee field will be dumped directly as text within the employee node. When *deserializing*, any text directly encountered within the employee element will be concatenated in the `notes` field, separated by spaces.
+
+#### Any Depth Declarator
+
+*Not yet supported*
 
 ## <a name="serializer_deserialize"></a> serializer.deserialize(xml, callback)
 
