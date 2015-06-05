@@ -11,7 +11,7 @@
 * Improved the deserialize asynchronous calls
 
 ### [1.1.0 (2015-03-25)](https://github.com/formix/damn-simple-xml/releases/tag/1.1.0)
-* Changed the serialize method to be executed in asynchronously
+* Changed the serialize method to be executed asynchronously
 
 ### [1.0.0 (2014-11-19)](https://github.com/formix/damn-simple-xml/issues?q=milestone%3A%22Version+1.0%22)
 * **Added text handling declaration** by adding the `texts` field mapper to the behavior object given to the constructor
