@@ -1,3 +1,6 @@
+### [1.2.0] (2015-06-05)
+* Added the *Any Depth Declarator* notation.
+
 ### [1.1.3 (2015-04-06)](https://github.com/formix/damn-simple-xml/releases/tag/1.1.3)
 * Added 64k buffering to serialization.
 
