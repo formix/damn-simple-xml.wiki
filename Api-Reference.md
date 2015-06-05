@@ -1,1 +1,2 @@
-Are you looking for [Api-Reference-(1.1.x)](https://github.com/formix/damn-simple-xml/wiki/Api-Reference-(1.1.x))?
+Which version
+  * [1.0+](https://github.com/formix/damn-simple-xml/wiki/Api-Reference-(1.0+))
