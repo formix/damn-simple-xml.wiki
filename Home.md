@@ -1,17 +1,22 @@
-Damns Simple XML Serializer (1.1.x)
+Damn Simple XML Serializer (2.x)
 ===========================
-*In any text on the web from now on, DSX or DSXS stands for Damn Simple XML Serializer.*
 
-The DSXS project follows [Semantic Versioning 2.0](http://semver.org/) notation. My contact information and links to my other projects can be found at [formix.org](http://formix.org).
+DSX2 is in the oven right now (2015-06-08). I'm working on unit test migration and debugging. The library is straitened and packs a lot of cool features. Follow me on twitter (@jpgravel) to stay informed.
+
+Damns Simple XML Serializer (1.x)
+===========================
+*In any text within this documentation, "DSX" or "dsx" stands for Damn Simple XML Serializer.*
+
+The DSX project follows [Semantic Versioning 2.0](http://semver.org/) notation. My contact information and links to my other projects can be found at [formix.org](http://formix.org).
 
 ## Current development branch 
 <img src="https://travis-ci.org/formix/damn-simple-xml.svg?branch=master" alt="Travis-CI">
 
 Introduction
 ================
-Damn Simple XML Serializer (DSXS) is an XML serialization library meant to simplify programmer's life. To use this module, install it using `npm install damn-simple-xml` and then do `require("damn-simple-xml")` to obtain the serializer constructor.
+Damn Simple XML Serializer (DSX) is an XML serialization library meant to simplify programmer's life. To use this module, install it using `npm install damn-simple-xml` and then do `require("damn-simple-xml")` to obtain the serializer constructor.
 
-DSXS behavior is similar to that of .NET serialization. As of today, we already support a declarative way to specify attribute fields and array items. Moreover, there is currently a way to obtain interleaved text within a set of given node with the `_text` auto property. The 1.0.0 release now supports a fully declarative way to deserialize inline text like the `XmlTextAttribute` class does in .NET.
+DSX behavior is similar to that of .NET serialization (XmlSerializer). As of today, we already support a declarative way to specify attribute fields and array items. Moreover, there is currently a way to obtain interleaved text within a set of given node with the `_text` auto property. The 1.0.0 release now supports a fully declarative way to deserialize inline text like the `XmlTextAttribute` class does in .NET.
 
 The version 0.6 included many breaking changes compared to the version 0.5 of the library. We did that to get back in-line with actual NodeJS existing standards and to ease declaration of field attributes and array items. We are truly sorry for impacts on your project but since this is my first node open source project, I wanted to get inline with most obvious generally accepted standards like (err, callback) asynchronous function calls as soon as possible. Breaking changes are in-line with [Semantic Versioning 2.0](http://semver.org/) specifications for product version 0.x but its always a mess for the good coder who wants to stay on top.
 
