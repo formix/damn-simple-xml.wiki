@@ -1,7 +1,7 @@
 Damn Simple XML Serializer (2.x)
 ===========================
 
-DSX2 is in the oven right now (2015-06-08). I'm working on unit test migration and debugging. The library is straitened and packs a lot of cool features. Follow me on twitter [@jpgravel](https://twitter.com/jpgravel) to stay informed.
+DSX2 is in the oven right now (2015-06-08). I'm working on unit test migration and debugging. The library is straigthened and packs a lot of cool features. Follow me on twitter [@jpgravel](https://twitter.com/jpgravel) to stay informed.
 
 Damns Simple XML Serializer (1.x)
 ===========================
